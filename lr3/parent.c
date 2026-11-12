@@ -1,35 +1,16 @@
+#include "config.h"
 #include <fcntl.h>
 #include <stdint.h>
 #include <stdbool.h>
-
 #include <stdlib.h>
 #include <string.h>
 #include <errno.h>
 #include <stdio.h>
-
 #include <unistd.h>
 #include <sys/fcntl.h>
 #include <wait.h>
 #include <semaphore.h>
 #include <sys/mman.h>
-
-const char CHILD_NAME[]  = "./child";
-const char SHM_NAME[] = "my_shm";
-const char SEM_READY1[] = "sem_r1";
-const char SEM_DONE1[]  = "sem_d1";
-const char SEM_READY2[] = "sem_r2";
-const char SEM_DONE2[]  = "sem_d2";
-
-typedef struct {
-    char data[BUFSIZ];
-    size_t length;
-    int is_eof;
-} Message;
-
-typedef struct {
-    Message msg1;
-    Message msg2;
-} SharedData;
 
 static int rand_percent(void)
 {
