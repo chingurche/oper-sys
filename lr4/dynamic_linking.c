@@ -98,6 +98,8 @@ int main(int argc, char *argv[]) {
             }
         }
     }
+
+    dlclose(library);
     
     return 0;
 }
